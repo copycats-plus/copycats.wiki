@@ -1,6 +1,5 @@
-This guide details my process of adding copycats to Create: Connected
-(and Create: Copycats+), and also serves as a checklist for myself since I always
-forget something in this complex process.
+This guide details my process of adding copycats to Create: Copycats+, and also serves as a checklist for myself since I
+always forget something in this complex process.
 
 ## Creating the item model in Blockbench
 
@@ -65,7 +64,8 @@ You are on your own here. This is just a basic list of what's required, but you 
       implement `canBeReplaced`, `onSneakWrenched` (so that you can dismantle individual parts on
       sneak-wrenching), `getRequiredItems` (for Schematicannon)
     * I highly recommend you implement block drops with loot tables instead of overriding `getDrops`, so that it remains
-      compatible with datapacks. An example can be found in TODO
+      compatible with datapacks. An example can be found
+      here: https://github.com/copycats-plus/copycats/blob/134edde1b2371208db37716ae12b12723a6a81ff/src/main/java/com/copycatsplus/copycats/CCBlocks.java#L187-L209
 
 3. Implement the copycat-specific
    methods: `isIgnoredConnectivitySide`, `canConnectTexturesToward`, `canFaceBeOccluded`, `shouldFaceAlwaysRender`.
@@ -120,37 +120,37 @@ public class Copycat___Model extends CopycatModel implements ISimpleCopycatModel
 
 Now to actually code the model, you need to understand the `ISimpleCopycatModel#assemblePiece` method. This method cuts
 a cuboid shape from the block model of the applied material and pastes it in your copycat model. The parameters are as
-follow:
+follows:
 
 ```java
 assemblePiece(
-        // just copy this
-        templateQuads,quads,
+     // just copy this
+     templateQuads,quads,
 
-        // horizontally rotate the whole cut-and-paste operation by this number of degrees
-        // - only multiples of 90 are supported
-        // - this allows you to only model the facing=south state and automatically support all horizontal facings
-        // - convert a Direction to degrees by using `(int) direction.toYRot()`
-        rotation,
+     // horizontally rotate the whole cut-and-paste operation by this number of degrees
+     // - only multiples of 90 are supported
+     // - this allows you to only model the facing=south state and automatically support all horizontal facings
+     // - convert a Direction to degrees by using `(int) direction.toYRot()`
+     rotation,
 
-        // whether to vertically flip the whole cut-and-paste operation
-        // - this allows you to only model the half=bottom state and automatically support half=top as well
-        flipY,
+     // whether to vertically flip the whole cut-and-paste operation
+     // - this allows you to only model the half=bottom state and automatically support half=top as well
+     flipY,
 
-        // in voxel space, the position to place the copied cuboid in your copycat model
-        // - coordinates are changed automatically according to rotation and flipY
-        vec3(0,0,0),
+     // in voxel space, the position to place the copied cuboid in your copycat model
+     // - coordinates are changed automatically according to rotation and flipY
+     vec3(0,0,0),
 
-        // in voxel space, the size and position of the cuboid to be cut from the source block model
-        // - move() can be omitted if the cuboid is positioned at 0, 0, 0
-        // - all coordinates are changed automatically according to rotation and flipY
-        aabb(16,4,16).move(0,0,0),
+     // in voxel space, the size and position of the cuboid to be cut from the source block model
+     // - move() can be omitted if the cuboid is positioned at 0, 0, 0
+     // - all coordinates are changed automatically according to rotation and flipY
+     aabb(16,4,16).move(0,0,0),
 
-        // faces of this cuboid that should not render in you copycat model
-        // - use `|` (bitwise OR) to include multiple faces
-        // - the cullfaces are changed automatically according to rotation and flipY
-        cull(UP|SOUTH)
-        );
+     // faces of this cuboid that should not render in you copycat model
+     // - use `|` (bitwise OR) to include multiple faces
+     // - the cullfaces are changed automatically according to rotation and flipY
+     cull(UP|SOUTH)
+);
 ```
 
 Now to actually implement your model, simply open your item model in Blockbench, then for each element in Blockbench,
@@ -169,7 +169,7 @@ additional logic to handle different block states.
 Just copy an existing registration. There's too much boilerplate code to explain here.
 
 If your copycat consists of multiple parts in the same block space, define a loot table here. An example can be found in
-TODO.
+https://github.com/copycats-plus/copycats/blob/134edde1b2371208db37716ae12b12723a6a81ff/src/main/java/com/copycatsplus/copycats/CCBlocks.java#L187-L209
 
 If you copycat contains a `Wrapped___Block`, you need to also register the wrapped block here.
 
@@ -192,7 +192,8 @@ locations with mixins so that the `instanceof` check is executed against a
 The `ICopycatWithWrappedBlock` interface provides an `unwrap` function to help with this.
 It returns the inner `Wrapped*Block` if it exists, and returns the original `CopycatBlock` if it doesnt.
 
-You can find examples of these mixins in TODO.
+You can find examples of these mixins here: 
+https://github.com/copycats-plus/copycats/blob/main/src/main/java/com/copycatsplus/copycats/mixin/copycat/trapdoor/RedStoneWireBlockMixin.java
 
 ### Edge cases
 
@@ -202,7 +203,8 @@ target for optimization by Lithium/Radium. To avoid crashes due to mixin collisi
 set your mixin to be optional, increase the priority of your mixin, and write another
 one that is specific to Lithium/Radium.
 
-A example can be found in TODO.
+A example can be found here:
+https://github.com/copycats-plus/copycats/blob/main/src/main/java/com/copycatsplus/copycats/mixin/copycat/fencegate/WalkNodeEvaluatorMixin.java
 
 ## Add tooltips in `tooltips.json`
 
