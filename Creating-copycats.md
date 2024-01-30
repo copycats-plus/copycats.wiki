@@ -158,8 +158,8 @@ add one call to `assemblePiece` in your code.
 
 | Image                                                                                  | Explanation                                                     |
 |----------------------------------------------------------------------------------------|-----------------------------------------------------------------|
-| ![image](https://gist.github.com/assets/25472513/b9448cd3-34ef-4f26-93b9-5e4895d80417) | Copy **Position** to `vec3()`<br>Copy **Size** to `aabb()`      |
-| ![image](https://gist.github.com/assets/25472513/c7e630a5-0445-47c7-81ee-c16eb2bd3d6d) | For each face you have disabled here, add that face to `cull()` |
+| ![image](https://github.com/copycats-plus/copycats/assets/25472513/4398d57d-3908-4fbe-bc3a-6edf62e539cf) | Copy **Position** to `vec3()`<br>Copy **Size** to `aabb()`      |
+| ![image](https://github.com/copycats-plus/copycats/assets/25472513/504a5feb-6d54-4702-b1b8-a499714fdc09) | For each face you have disabled here, add that face to `cull()` |
 
 When you've copied everything, adjust the `.move()` parts to shift the textures to the correct positions, and then add
 additional logic to handle different block states.
