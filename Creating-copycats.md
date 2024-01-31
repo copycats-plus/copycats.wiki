@@ -215,6 +215,13 @@ to `src/generated/resources/lang/en_us.json`.
 
 Add a recipe using the `copycat` method, and then run datagen.
 
+## Implement `getRequiredItems`
+
+> Only required if your copycat combines multiple items in one block.
+
+`ISpecialBlockItemRequirement#getRequiredItems` specifies the material requirement for a given block state, mainly so
+that the schematicannon will request for the correct amount rather than the default single item.
+
 ## Register the copycat in `CCBlockEntityTypes`
 
 This does not seem to be essential to the copycat's function, but to follow Create's implementation, it's better to
