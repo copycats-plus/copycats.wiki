@@ -81,7 +81,7 @@ Create's code is really confusing in this part, but the `ISimpleCopycatModel` in
 greatly simplify this process. Copy this boilerplate code to get started (remember to rename the class):
 
 ```java
-import com.hlysine.create_connected.content.copycat.ISimpleCopycatModel;
+import com.copycatsplus.copycats.content.copycat.ISimpleCopycatModel;
 import com.simibubi.create.content.decoration.copycat.CopycatModel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -95,7 +95,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /* Remember to add this line! Your IDE won't add this automatically when you specify cullfaces later */
-import static com.hlysine.create_connected.content.copycat.ISimpleCopycatModel.MutableCullFace.*;
+import static com.copycatsplus.copycats.content.copycat.ISimpleCopycatModel.MutableCullFace.*;
 
 public class Copycat___Model extends CopycatModel implements ISimpleCopycatModel {
 
