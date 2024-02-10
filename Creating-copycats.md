@@ -81,40 +81,23 @@ Create's code is really confusing in this part, but the `ISimpleCopycatModel` in
 greatly simplify this process. Copy this boilerplate code to get started (remember to rename the class):
 
 ```java
-import com.copycatsplus.copycats.content.copycat.ISimpleCopycatModel;
-import com.simibubi.create.content.decoration.copycat.CopycatModel;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import com.copycatsplus.copycats.content.copycat.SimpleCopycatModel;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.model.data.ModelData;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /* Remember to add this line! Your IDE won't add this automatically when you specify cullfaces later */
 import static com.copycatsplus.copycats.content.copycat.ISimpleCopycatModel.MutableCullFace.*;
 
-public class Copycat___Model extends CopycatModel implements ISimpleCopycatModel {
+public class CopycatBlockModel extends SimpleCopycatModel {
 
-    public Copycat___Model(BakedModel originalModel) {
+    public CopycatBlockModel(BakedModel originalModel) {
         super(originalModel);
     }
 
     @Override
-    protected List<BakedQuad> getCroppedQuads(BlockState state, Direction side, RandomSource rand, BlockState material,
-                                              ModelData wrappedData, RenderType renderType) {
-        BakedModel model = getModelOf(material);
-        List<BakedQuad> templateQuads = model.getQuads(material, side, rand, wrappedData, renderType);
-        List<BakedQuad> quads = new ArrayList<>();
-
-        /* INSERT MODEL LOGIC HERE */
-
-        return quads;
+    protected void emitCopycatQuads(BlockState state, CopycatRenderContext context, BlockState material) {
+        // model logic here
     }
-
 }
 ```
 
