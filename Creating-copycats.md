@@ -108,7 +108,7 @@ follows:
 ```java
 assemblePiece(
      // just copy this
-     templateQuads,quads,
+     context,
 
      // horizontally rotate the whole cut-and-paste operation by this number of degrees
      // - only multiples of 90 are supported
