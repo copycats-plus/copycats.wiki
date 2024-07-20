@@ -1,3 +1,5 @@
+> **Obsolete as of Copycats+ v2.0.0**
+
 This guide details my process of adding copycats to Create: Copycats+, and also serves as a checklist for myself since I
 always forget something in this complex process.
 
