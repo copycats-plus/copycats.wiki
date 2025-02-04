@@ -2,4 +2,4 @@
 
 Welcome to the Copycats+ wiki!
 
-This wiki only contains technical information for developers. If you want to know more about the blocks, you can check out the tooltips in-game or chat with us on discord.
+This wiki only contains technical information for developers. If you want to know more about the blocks, you can check out the tooltips in-game or chat with us on [discord](https://discord.gg/YxPPFHn4SS).
